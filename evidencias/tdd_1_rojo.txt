@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_cp32_conductor_lejano_no_puede_aceptar_el_pedido _____________
+
+env = <tests.conftest.Entorno object at 0x7f65ea685be0>
+
+    def test_cp32_conductor_lejano_no_puede_aceptar_el_pedido(env):
+        """CP-32 · HU-08: aunque conozca el código del pedido, un conductor a más de 400 m no puede aceptarlo."""
+        from riojataxi.dominio import OperacionNoPermitida
+        p, lejano = env.pasajero(), env.conductor(en=A_2_KM)
+        pedido = env.pasajero_app.pedir_taxi(p.id, PLAZA, DESTINO)
+>       with pytest.raises(OperacionNoPermitida, match="400 m"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OperacionNoPermitida
+
+tests/test_conductor.py:89: Failed
+=========================== short test summary info ============================
+FAILED tests/test_conductor.py::test_cp32_conductor_lejano_no_puede_aceptar_el_pedido
+1 failed in 0.06s

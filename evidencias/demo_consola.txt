@@ -1,0 +1,37 @@
+RIOJATAXI · demostración del núcleo (arquitectura en capas + POO)
+
+> HU-01 / HU-02: registro de un pasajero y de dos conductores
+  pasajero: Ana Pasajera | conductores: Luis Conductor (M1A-234), Pepe Lejano
+
+> HU-03: inicio de sesión
+  sesión iniciada como pasajero
+  clave incorrecta -> rechazado: Celular o contraseña incorrectos.
+
+> HU-15: los conductores se ponen disponibles
+
+> HU-06: taxis libres a 400 m de la Plaza de Armas
+  Luis Conductor a 310 m
+
+> HU-12: tarifa aproximada antes de confirmar
+  S/ 7.00 (aproximada)
+
+> HU-05: Ana pide un taxi
+  pedido 5fd402d7 -> estado: Buscando taxi
+  segundo pedido -> rechazado: Ya tienes un pedido activo.
+
+> HU-08: ¿a quién le llega el pedido?
+  Luis Conductor: 1 pedido(s)
+  Pepe Lejano: 0 pedido(s)
+
+> HU-09 / HU-10: Luis acepta y ve dónde está Ana
+  pasajera en (-6.77137, -79.84088)
+
+> HU-13 / HU-11: Ana ve los datos del taxi y cuánto le falta
+  Luis Conductor · Toyota Yaris amarillo · placa M1A-234
+  el taxi está a 310 m
+
+> HU-14: inicio y fin del viaje
+  Buscando taxi -> Aceptado -> En curso -> Finalizado
+
+> HU-16: historial de Ana
+  viaje 5fd402d7 · S/ 7.00 · Finalizado

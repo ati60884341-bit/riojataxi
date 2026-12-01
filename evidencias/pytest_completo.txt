@@ -1,0 +1,69 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/riojataxi
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1, cov-7.1.0
+collecting ... collected 33 items
+
+tests/test_conductor.py::test_cp15_conductor_disponible_recibe_pedido_cercano PASSED [  3%]
+tests/test_conductor.py::test_cp16_conductor_lejano_no_recibe_el_pedido PASSED [  6%]
+tests/test_conductor.py::test_cp17_conductor_no_disponible_no_recibe_pedidos PASSED [  9%]
+tests/test_conductor.py::test_cp18_aceptar_un_pedido PASSED              [ 12%]
+tests/test_conductor.py::test_cp19_rechazar_un_pedido PASSED             [ 15%]
+tests/test_conductor.py::test_cp20_solo_el_conductor_asignado_ve_al_pasajero PASSED [ 18%]
+tests/test_conductor.py::test_cp25_inicio_y_fin_del_viaje PASSED         [ 21%]
+tests/test_conductor.py::test_cp26_historial_de_pasajero_y_conductor PASSED [ 24%]
+tests/test_conductor.py::test_cp32_conductor_lejano_no_puede_aceptar_el_pedido PASSED [ 27%]
+tests/test_cuentas.py::test_cp01_registro_de_pasajero_con_datos_validos PASSED [ 30%]
+tests/test_cuentas.py::test_cp02_registro_con_celular_invalido PASSED    [ 33%]
+tests/test_cuentas.py::test_cp03_registro_con_celular_repetido PASSED    [ 36%]
+tests/test_cuentas.py::test_cp04_contrasena_demasiado_corta PASSED       [ 39%]
+tests/test_cuentas.py::test_cp05_conductor_con_placa_invalida PASSED     [ 42%]
+tests/test_cuentas.py::test_cp06_inicio_de_sesion_correcto PASSED        [ 45%]
+tests/test_cuentas.py::test_cp07_inicio_de_sesion_con_clave_incorrecta PASSED [ 48%]
+tests/test_cuentas.py::test_cp08_la_clave_no_se_guarda_en_texto_plano PASSED [ 51%]
+tests/test_integracion_sqlite.py::test_cp28_el_pedido_y_su_historial_sobreviven_al_reabrir_la_base PASSED [ 54%]
+tests/test_integracion_sqlite.py::test_cp29_flujo_completo_de_un_viaje PASSED [ 57%]
+tests/test_integracion_sqlite.py::test_cp33_la_demo_de_consola_recorre_un_viaje_completo PASSED [ 60%]
+tests/test_pedidos.py::test_cp09_pedir_taxi_con_gps_activo PASSED        [ 63%]
+tests/test_pedidos.py::test_cp10_pedir_taxi_con_gps_apagado PASSED       [ 66%]
+tests/test_pedidos.py::test_cp11_no_se_permite_un_segundo_pedido_activo PASSED [ 69%]
+tests/test_pedidos.py::test_cp12_taxis_cercanos_solo_hasta_400_m PASSED  [ 72%]
+tests/test_pedidos.py::test_cp13_cancelar_antes_de_que_llegue_el_taxi PASSED [ 75%]
+tests/test_pedidos.py::test_cp14_no_se_cancela_un_viaje_en_curso PASSED  [ 78%]
+tests/test_pedidos.py::test_cp21_seguimiento_del_taxi PASSED             [ 81%]
+tests/test_pedidos.py::test_cp22_tarifa_minima_y_redondeo PASSED         [ 84%]
+tests/test_pedidos.py::test_cp23_la_tarifa_se_recalcula_si_cambia_el_destino PASSED [ 87%]
+tests/test_pedidos.py::test_cp24_datos_del_conductor_asignado PASSED     [ 90%]
+tests/test_pedidos.py::test_cp27_no_se_ve_el_pedido_de_otra_persona PASSED [ 93%]
+tests/test_pedidos.py::test_cp30_ubicacion_fuera_de_rango PASSED         [ 96%]
+tests/test_pedidos.py::test_cp31_distancia_conocida PASSED               [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                         Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------
+riojataxi/__init__.py                            1      0   100%
+riojataxi/aplicacion/__init__.py                 5      0   100%
+riojataxi/aplicacion/puertos.py                  6      0   100%
+riojataxi/aplicacion/seguridad.py               13      0   100%
+riojataxi/aplicacion/servicio_conductor.py      73      4    95%   19, 25, 55, 94
+riojataxi/aplicacion/servicio_cuentas.py        30      0   100%
+riojataxi/aplicacion/servicio_pedidos.py        63      5    92%   34, 69, 72, 79, 86
+riojataxi/dominio/__init__.py                    6      0   100%
+riojataxi/dominio/errores.py                     6      0   100%
+riojataxi/dominio/pedido.py                     46      0   100%
+riojataxi/dominio/tarifa.py                     13      0   100%
+riojataxi/dominio/ubicacion.py                  20      1    95%   26
+riojataxi/dominio/usuarios.py                   59      4    93%   29, 33, 58, 73
+riojataxi/infraestructura/__init__.py            3      0   100%
+riojataxi/infraestructura/memoria.py            32      0   100%
+riojataxi/infraestructura/sqlite.py             57      0   100%
+riojataxi/presentacion/__init__.py               0      0   100%
+riojataxi/presentacion/consola.py               66      1    98%   97
+--------------------------------------------------------------------------
+TOTAL                                          499     15    97%
+============================== 33 passed in 1.12s ==============================

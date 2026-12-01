@@ -1,0 +1,42 @@
+name: CI RIOJATAXI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    name: Pruebas (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar dependencias de desarrollo
+        run: pip install -r requirements-dev.txt
+      - name: Ejecutar pruebas con cobertura mínima de 90 %
+        run: python -m pytest -v --cov=riojataxi --cov-report=term-missing --cov-fail-under=90
+      - name: Ejecutar la demostración de consola
+        run: python -m riojataxi.presentacion.consola
+
+  entrega:
+    name: Empaquetar artefacto
+    needs: pruebas
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar el paquete del núcleo
+        run: |
+          mkdir -p dist
+          zip -r dist/riojataxi-${{ github.sha }}.zip riojataxi README.md pyproject.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riojataxi-nucleo
+          path: dist/
+          retention-days: 30
