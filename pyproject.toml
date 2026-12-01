@@ -1,0 +1,10 @@
+[project]
+name = "riojataxi"
+version = "0.1.0"
+description = "Núcleo de RIOJATAXI: pedir taxi por cercanía en Chiclayo (arquitectura en capas + POO)"
+requires-python = ">=3.10"
+authors = [{ name = "Rioja Santisteban Alejandro" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-W error::ResourceWarning"
